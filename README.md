@@ -1,5 +1,5 @@
-# Melbl8-Clock16-Orbit-Tunnel-Display
+# Clock 16 display
 
-Clock 16 display deployment.
+GitHub Pages publishes the self-contained display on an unlinked path. The root page is blank. The display and root include noindex and no-referrer policies.
 
-Created by the private repository factory. See `PROJECT_BRIEF.md` for the build requirements.
+The `wall=1` query parameter opens the NVIDIA Shield layout directly. The display uses live Melbourne time.
