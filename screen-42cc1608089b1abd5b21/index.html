@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-AU">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'sha256-Am92rUcJcqCJHLF686RfZj/7v//X9X5F//rUzRxOcPM='; style-src 'sha256-Dsi6hxYf56J7DviMbMKkeapDddvebvHcYP9cz/GcpKU='; font-src data:; img-src data:; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'sha256-Y+Pya18WYSdfllNB3HaUTeavcTHdGGiOtYi2aMVeTgo='; style-src 'sha256-Dsi6hxYf56J7DviMbMKkeapDddvebvHcYP9cz/GcpKU='; font-src data:; img-src data:; connect-src 'none'">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:,">
@@ -78,7 +78,8 @@ const rings = [
   {period: 5, label: "5 sec", x: 1920, y: 370, rx: 1350, ry: 330, tilt: 0, phase: .75}
 ];
 const secondsRing = {period: 60, label: "60 sec", x: 1920, y: 529, rx: 573, ry: 152, tilt: 0, phase: .75};
-let density = 5;
+const requestedDensity = /(?:^|[?&])rings=(3|5|9)(?:&|$)/.exec(location.search);
+let density = requestedDensity ? Number(requestedDensity[1]) : 5;
 let showPeriods = true;
 let live = true;
 let paused = false;
@@ -402,6 +403,7 @@ function setWall(enabled) {
 
 const ringButtons = document.querySelectorAll("[data-rings]");
 for (let i = 0; i < ringButtons.length; i++) {
+  ringButtons[i].setAttribute("aria-pressed", String(Number(ringButtons[i].dataset.rings) === density));
   ringButtons[i].addEventListener("click", event => {
     density = Number(event.currentTarget.dataset.rings);
     for (let j = 0; j < ringButtons.length; j++) {
